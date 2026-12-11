@@ -1,7 +1,7 @@
 {
-  "title": "Smaller GF(2^128) AES-GCM GHASH Boolean Multiplier Circuits (v1.2.0)",
+  "title": "Smaller 128-Bit Binary Polynomial and GF(2^128) AES-GCM GHASH Multiplier Circuits (v1.3.0)",
   "upload_type": "software",
-  "description": "<p>Version 1.2.0 extends VerifyHash's verified AND-depth-1 Boolean multiplier collection with three strictly smaller circuits for polynomial-basis multiplication in the AES-GCM GHASH field GF(2^128) = GF(2)[x]/(x^128 + x^7 + x^2 + x + 1):</p><ul><li>11,881 gates (3,888 AND + 7,993 XOR) at depth 20 (-91 gates at identical depth vs the 11,972 = 3,888 AND + 8,084 XOR @ depth 20 baseline in Swapnil-jain/gf2m-circuits).</li><li>11,874 gates (3,888 AND + 7,986 XOR) at depth 21 (-98 gates).</li><li>11,869 gates (3,888 AND + 7,981 XOR) at depth 23 (-103 gates).</li></ul><p>All three circuits are proven exact over all 2^256 input pairs by checking strict AND-depth-1 GF(2)-bilinearity and all 128 x 128 = 16,384 bilinear basis pairs, plus 1,000 concrete random/corner tests and must-fail mutation controls.</p>",
+  "description": "<p>Version 1.3.0 extends VerifyHash's verified AND-depth-1 Boolean multiplier collection with four strictly smaller 128-bit circuits:</p><ul><li>Bin-poly-mult-128 (128x128 -&gt; 255-bit GF(2)[x] polynomial product): 11,271 gates (2,808 AND + 8,463 XOR) at depth 28 (-193 total gates vs the 11,464-gate circuit in Swapnil-jain/gf2m-circuits and -215 vs Bernstein's 11,486 table).</li><li>GF(2^128) AES-GCM GHASH (x^128 + x^7 + x^2 + x + 1): 11,719 gates (3,888 AND + 7,831 XOR) at depth 20 (-253 gates at identical depth vs the 11,972 @ d20 baseline in Swapnil-jain/gf2m-circuits; -162 vs VerifyHash v1.2.0), 11,718 gates at depth 21, and 11,716 gates at depth 22 (-256 gates overall vs 11,972 @ d20; -153 vs VerifyHash v1.2.0).</li></ul><p>All four circuits are proven exact over all 2^256 input pairs via strict AND-depth-1 GF(2)-bilinearity across all 16,384 basis pairs, plus 1,024 concrete random/corner tests and must-fail mutation controls.</p>",
   "creators": [
     {
       "name": "VerifyHash"
@@ -9,10 +9,11 @@
   ],
   "license": "MIT",
   "keywords": [
+    "Bin-poly-mult-128",
+    "binary polynomial multiplication",
     "GHASH",
     "AES-GCM",
     "GF(2^128)",
-    "binary field multiplication",
     "Boolean circuit",
     "circuit complexity",
     "gate count",
@@ -24,7 +25,12 @@
       "identifier": "https://github.com/Swapnil-jain/gf2m-circuits",
       "relation": "references",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25084650",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
     }
   ],
-  "version": "1.2.0"
+  "version": "1.3.0"
 }
