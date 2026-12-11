@@ -21,13 +21,13 @@ import sys
 FIELDS = [
     # (name, m, polynomial, our files, earlier files inside gf2m-circuits/multipliers)
     ("GF(2^8) AES", 8, 0x11B,
-     ["gf256_aes_112_d6", "gf256_aes_109_d7", "gf256_aes_107_d9"],
+     ["gf256_aes_112_d6", "gf256_aes_109_d7", "gf256_aes_108_d8", "gf256_aes_107_d9"],
      ["circuits/aes%s.slp" % s for s in
       ("107_d13", "107_k35", "107_k36", "108_d12", "108_d19", "109_d18", "110_d20",
        "110_d7", "112_d14", "112_d6", "113_d15", "114_d9", "115_cmtprods_d15")]),
     ("GF(2^9)", 9, 0x211, ["gf512_940_140_d6"],
      ["contrib/circuits/f9_d6.slp", "contrib/circuits/f9_d7.slp"]),
-    ("GF(2^10)", 10, 0x409, ["gf1024_1030_169_d7", "gf1024_1030_167_d8", "gf1024_1030_165_d9"],
+    ("GF(2^10)", 10, 0x409, ["gf1024_1030_169_d7", "gf1024_0x409_165_d8", "gf1024_1030_167_d8", "gf1024_1030_165_d9"],
      ["contrib/circuits/f10_d8.slp"]),
     ("GF(2^11)", 11, 0x805, ["gf2048_1120_198_d8", "gf2048_1120_197_d9"],
      ["contrib/circuits/f11_d8.slp"]),

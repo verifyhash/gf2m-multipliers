@@ -101,6 +101,7 @@ def main():
     base = os.path.dirname(os.path.abspath(__file__))
     expected = [
         ("circuits/gf256_aes_107_d9.slp", 107, 36, 71, 9, 1),
+        ("circuits/gf256_aes_108_d8.slp", 108, 36, 72, 8, 1),
         ("circuits/gf256_aes_109_d7.slp", 109, 36, 73, 7, 1),
         ("circuits/gf256_aes_112_d6.slp", 112, 36, 76, 6, 1),
     ]

@@ -157,12 +157,13 @@ def main():
     base = os.path.dirname(os.path.abspath(__file__))
     # (relpath, deg, poly, wrong_poly, exp_tot, exp_and, exp_xor, exp_d, exp_ad)
     specs = [
-        ("circuits/gf512_940_140_d6.slp",   9,  0x211,  0x203, 140, 57,  83, 6, 1),
-        ("circuits/gf1024_1030_165_d9.slp", 10, 0x409,  0x405, 165, 63, 102, 9, 1),
-        ("circuits/gf1024_1030_167_d8.slp", 10, 0x409,  0x405, 167, 66, 101, 8, 1),
-        ("circuits/gf1024_1030_169_d7.slp", 10, 0x409,  0x405, 169, 66, 103, 7, 1),
-        ("circuits/gf2048_1120_197_d9.slp", 11, 0x805,  0x809, 197, 74, 123, 9, 1),
-        ("circuits/gf2048_1120_198_d8.slp", 11, 0x805,  0x809, 198, 74, 124, 8, 1),
+        ("circuits/gf512_940_140_d6.slp",    9,  0x211,  0x203, 140, 57,  83, 6, 1),
+        ("circuits/gf1024_1030_165_d9.slp", 10,  0x409,  0x405, 165, 63, 102, 9, 1),
+        ("circuits/gf1024_0x409_165_d8.slp", 10, 0x409,  0x405, 165, 63, 102, 8, 1),
+        ("circuits/gf1024_1030_167_d8.slp", 10,  0x409,  0x405, 167, 66, 101, 8, 1),
+        ("circuits/gf1024_1030_169_d7.slp", 10,  0x409,  0x405, 169, 66, 103, 7, 1),
+        ("circuits/gf2048_1120_197_d9.slp", 11,  0x805,  0x809, 197, 74, 123, 9, 1),
+        ("circuits/gf2048_1120_198_d8.slp", 11,  0x805,  0x809, 198, 74, 124, 8, 1),
         ("circuits/gf4096_1230_207_d7.slp", 12, 0x1009, 0x1053, 207, 81, 126, 7, 1),
     ]
     all_ok = True
@@ -188,7 +189,7 @@ def main():
         )
     if not all_ok:
         sys.exit(1)
-    print("\nALL 7 BINARY-FIELD CIRCUITS VERIFIED BY EXACT SYMBOLIC ANF PROOF + 140,000 CONCRETE CHECKS + CONTROLS.")
+    print(f"\nALL {len(specs)} BINARY-FIELD CIRCUITS VERIFIED BY EXACT SYMBOLIC ANF PROOF + {len(specs)*20000:,} CONCRETE CHECKS + CONTROLS.")
 
 
 if __name__ == "__main__":

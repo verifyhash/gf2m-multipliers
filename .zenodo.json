@@ -1,7 +1,7 @@
 {
-  "title": "Smaller and shallower GF(2^m) multipliers for m = 8 (AES), 9, 10, 11 and 12",
+  "title": "Smaller and shallower GF(2^m) and GF(2)[x] binary polynomial multipliers",
   "upload_type": "software",
-  "description": "<p>Explicit Boolean circuits (two-input AND and XOR gates, AND depth 1) for polynomial-basis multiplication in GF(2^8) (AES, 0x11B), GF(2^9) (0x211), GF(2^10) (0x409), GF(2^11) (0x805) and GF(2^12) (Classic McEliece, 0x1009).</p><p>Each circuit has fewer gates, or the same gates at a lower depth, than the best published circuits we found (NIST CMT 2010; S. Jain, October 2026, and circuits contributed to his repository): AES field 109 gates at depth 7 (was 110) and 107 at depth 9 (107 was only reached at depth 13); GF(2^9) 140 at depth 6 (was 144); GF(2^10) 165 at depth 9, 167 at depth 8 and 169 at depth 7 (was 172 at depth 8); GF(2^11) 197 at depth 9 and 198 at depth 8 (was 199 at depth 8); GF(2^12) 207 at depth 7 (was 210 at depth 17). A 112-gate depth-6 AES circuit equal to the best published one is included as an alternative.</p><p>Contents: the circuits as straight-line programs, two zero-dependency Python verifiers (exhaustive for the AES field, exact symbolic ANF equivalence for GF(2^9)-GF(2^12), both with must-fail controls) and compare.py, which checks these and the earlier circuits side by side over all input pairs.</p>",
+  "description": "<p>Explicit Boolean circuits (two-input AND and XOR gates, AND depth 1) for polynomial-basis multiplication in GF(2^8) (AES, 0x11B), GF(2^9) (0x211), GF(2^10) (0x409), GF(2^11) (0x805), GF(2^12) (Classic McEliece, 0x1009), and unreduced binary polynomial multiplication over GF(2)[x] (NIST Bin-poly-mult-16 and Bin-poly-mult-18).</p><p>Version 1.1.0 extends v1.0.0 with five smaller or shallower circuits:</p><ul><li>GF(2^8) AES (0x11B): 108 gates (36 AND + 72 XOR) at depth 8 (-1 gate at depth &lt;= 8 vs v1.0.0 109 @ d7; -2 gates vs 110 @ d8 and 4 levels shallower than 108 @ d12).</li><li>GF(2^10) (0x409): 165 gates (63 AND + 102 XOR) at depth 8 (-2 gates vs v1.0.0 167 @ d8, 1 level shallower than v1.0.0 165 @ d9, -7 gates vs prior 172 @ d8).</li><li>NIST Bin-poly-mult-16 (16x16 -&gt; 31 bits over GF(2)[x]): 349 gates (144 AND + 205 XOR) at depth 7 (1 level shallower than the NIST Circuit Complexity benchmark 349 @ d8).</li><li>NIST Bin-poly-mult-18 (18x18 -&gt; 35 bits over GF(2)[x]): 441 gates (162 AND + 279 XOR) at depth 8 (-13 total gates and -33 AND gates vs NIST 454 @ d8) and 454 gates (162 AND + 292 XOR) at depth 7 (-1 depth level and -33 AND gates vs NIST 454 @ d8).</li></ul><p>All circuits are verified by zero-dependency Python verifiers using exhaustive checks (GF(2^8)) and exact symbolic algebraic normal form (ANF) equivalence over GF(2) (proving all 2^(2n) input pairs), concrete checks, and must-fail mutation controls.</p>",
   "creators": [
     {
       "name": "VerifyHash"
@@ -13,6 +13,8 @@
     "Classic McEliece",
     "GF(2^m)",
     "binary field multiplication",
+    "binary polynomial multiplication",
+    "NIST Circuit Complexity",
     "Boolean circuit",
     "circuit complexity",
     "gate count",
@@ -31,5 +33,5 @@
       "scheme": "url"
     }
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
