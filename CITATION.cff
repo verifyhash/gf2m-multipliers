@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: "If you use these circuits, please cite them as below."
-title: "Smaller 128-Bit Binary Polynomial and GF(2^128) AES-GCM GHASH Multiplier Circuits"
+title: "Smaller and Shallower 128-Bit Binary Polynomial and GF(2^128) AES-GCM GHASH Multiplier Circuits"
 type: software
 authors:
   - name: "VerifyHash"
     website: "https://verifyhash.com"
-version: "1.3.0"
+version: "1.4.0"
 date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/verifyhash/gf2m-multipliers"
-abstract: "Four exact-verified AND-depth-1 Boolean multiplier circuits: 11,271 gates (2,808 AND + 8,463 XOR, depth 28) for 128x128 binary polynomial multiplication (-193 gates vs 11,464), and 11,719 @ d20 (-253 at identical depth), 11,718 @ d21, and 11,716 @ d22 (-256 overall) for GF(2^128) AES-GCM GHASH (x^128 + x^7 + x^2 + x + 1). Proven exact over all 2^256 input pairs via GF(2)-bilinearity across all 16,384 basis pairs."
+abstract: "Three exact-verified AND-depth-1 128-bit Boolean multiplier circuits extending VerifyHash's gf2m-multipliers Pareto frontier: GF(2^128) AES-GCM GHASH in 11,666 gates (3,744 AND + 7,922 XOR, depth 28; -144 AND and -50 total gates vs v1.3.0, -306 gates vs external 11,972 @ d20 with +8 depth) and 11,755 gates at depth 19 (-217 gates and -1 depth vs 11,972 @ d20); and Bin-poly-mult-128 in 11,430 gates at depth 17 (-34 gates vs Jain's 11,464 @ d16 with +1 depth, -11 depth vs v1.3.0 11,271 @ d28). Proven exact over all 2^256 input pairs via GF(2)-bilinearity across all 16,384 basis pairs."
 keywords:
   - Bin-poly-mult-128
   - GHASH
