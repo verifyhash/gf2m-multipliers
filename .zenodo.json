@@ -1,0 +1,35 @@
+{
+  "title": "Smaller and shallower GF(2^m) multipliers for m = 8 (AES), 9, 10, 11 and 12",
+  "upload_type": "software",
+  "description": "<p>Explicit Boolean circuits (two-input AND and XOR gates, AND depth 1) for polynomial-basis multiplication in GF(2^8) (AES, 0x11B), GF(2^9) (0x211), GF(2^10) (0x409), GF(2^11) (0x805) and GF(2^12) (Classic McEliece, 0x1009).</p><p>Each circuit has fewer gates, or the same gates at a lower depth, than the best published circuits we found (NIST CMT 2010; S. Jain, October 2026, and circuits contributed to his repository): AES field 109 gates at depth 7 (was 110) and 107 at depth 9 (107 was only reached at depth 13); GF(2^9) 140 at depth 6 (was 144); GF(2^10) 165 at depth 9, 167 at depth 8 and 169 at depth 7 (was 172 at depth 8); GF(2^11) 197 at depth 9 and 198 at depth 8 (was 199 at depth 8); GF(2^12) 207 at depth 7 (was 210 at depth 17). A 112-gate depth-6 AES circuit equal to the best published one is included as an alternative.</p><p>Contents: the circuits as straight-line programs, two zero-dependency Python verifiers (exhaustive for the AES field, exact symbolic ANF equivalence for GF(2^9)-GF(2^12), both with must-fail controls) and compare.py, which checks these and the earlier circuits side by side over all input pairs.</p>",
+  "creators": [
+    {
+      "name": "VerifyHash"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "AES",
+    "Classic McEliece",
+    "GF(2^m)",
+    "binary field multiplication",
+    "Boolean circuit",
+    "circuit complexity",
+    "gate count",
+    "circuit depth",
+    "straight-line program"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Swapnil-jain/gf2m-circuits",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/usnistgov/Circuits",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these circuits, please cite them as below."
+title: "Smaller and shallower GF(2^m) multipliers for m = 8 (AES), 9, 10, 11 and 12"
+type: software
+authors:
+  - name: "VerifyHash"
+    website: "https://verifyhash.com"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/verifyhash/gf2m-multipliers"
+abstract: "Exhaustively verified AND/XOR circuits (AND depth 1) for polynomial-basis multiplication in GF(2^8) (AES), GF(2^9), GF(2^10), GF(2^11) and GF(2^12) (Classic McEliece), each with fewer gates or lower depth than the best published circuits we found: AES 109 @ depth 7 and 107 @ depth 9; GF(2^9) 140 @ 6; GF(2^10) 165 @ 9, 167 @ 8, 169 @ 7; GF(2^11) 197 @ 9, 198 @ 8; GF(2^12) 207 @ 7 (was 210 @ 17). With zero-dependency verifiers and a side-by-side comparison script."
+keywords:
+  - AES
+  - GF(2^8)
+  - Classic McEliece
+  - binary field multiplication
+  - Boolean circuit
+  - circuit complexity
+  - gate count
+  - circuit depth
+references:
+  - type: article
+    title: "Smaller Gate Counts for Polynomial-Basis Binary-Field Multipliers"
+    authors:
+      - name: "Swapnil Jain"
+    year: 2026
+    url: "https://www.researchgate.net/publication/415561348"
