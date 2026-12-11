@@ -82,6 +82,10 @@ and prints the counts and the fewest gates per depth bound for each field.
 One gate per line, `name = x ^ y` (XOR) or `name = x & y` (AND), in evaluation order;
 `C0 = name` … name the outputs; `#` starts a comment.
 
+## How this was made
+
+The circuits were found by AI-driven computer search set up and directed by VerifyHash. Repository text and scripts were also written with AI assistance (Claude). Every result was checked independently, and the verifiers here let anyone re-check it.
+
 ## Cite
 
 VerifyHash, *Smaller and shallower GF(2^m) multipliers for m = 8 (AES), 9, 10, 11 and 12*, 2026.
