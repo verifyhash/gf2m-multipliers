@@ -2,9 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25080639.svg)](https://doi.org/10.5281/zenodo.25080639)
 
-Explicit, verified Boolean circuits for polynomial-basis multiplication in five binary fields
-(`GF(2⁸)` AES through `GF(2¹²)` Classic McEliece) and unreduced binary polynomial
-multiplication over `GF(2)[x]` (`Bin-poly-mult-16` and `Bin-poly-mult-18`).
+Explicit, verified Boolean circuits for polynomial-basis multiplication in six binary fields
+(`GF(2⁸)` AES through `GF(2¹²)` Classic McEliece, plus `GF(2¹²⁸)` AES-GCM GHASH) and unreduced
+binary polynomial multiplication over `GF(2)[x]` (`Bin-poly-mult-16`, `Bin-poly-mult-18`, and
+`Bin-poly-mult-128`).
 Published by **VerifyHash** ([verifyhash.com](https://verifyhash.com)).
 
 Each circuit has fewer gates, or the same number of gates at a lower depth, than the
@@ -12,10 +13,42 @@ best previously published circuits we found for that target and depth bound.
 
 Gate model: two-input `AND` and `XOR` gates, each costing one gate; depth counts every
 gate, and inputs have depth 0. All circuits have AND depth 1.
-- Finite-field circuits: inputs `A0..A(m−1)`, `B0..B(m−1)`, outputs `C0..C(m−1)` (bit `i` = coefficient of `xⁱ`).
+- Finite-field circuits: inputs `A0..A(m−1)`, `B0..B(m−1)`, outputs `C0..C(m−1)` (or `x0..x127`, `y0..y127`, `z0..z127` for `GF(2¹²⁸)` GHASH; bit `i` = coefficient of `xⁱ`).
 - Unreduced polynomial multipliers: inputs `x0..x(n−1)`, `y0..y(n−1)`, outputs `z0..z(2n−2)` (bit `i` = coefficient of `xⁱ`).
 
-## Binary Extension Fields GF(2^m)
+<!-- VERIFYHASH-LATEST-RELEASES:START -->
+## Latest Release Highlights (v1.4.0)
+
+**Smaller and Shallower 128-Bit Binary Polynomial and GF(2^128) AES-GCM GHASH Multiplier Circuits (v1.4.0)** — full details & tables in [`RELEASE_v1.4.0.md`](RELEASE_v1.4.0.md).
+- **Headline metrics:** GHASH-128: `11,666` gates (`3,744 AND`, `−144 AND` / `−50` total vs `v1.3.0`, `−306` vs `11,972 @ d20`, `+8` depth) @ `d28` & `11,755 @ d19` (`−217` gates & `−1` depth vs `11,972 @ d20`); `Bin-poly-mult-128`: `11,430 @ d17` (`−34` gates vs `11,464 @ d16`, `−11` depth vs `v1.3.0` `11,271 @ d28`).
+- **Verify:** `python3 verify_128bit_v140.py` && `python3 verify_128bit_v130.py` && `sha256sum -c SHA256SUMS`
+- **Release notes:** [`v1.4.0`](RELEASE_v1.4.0.md) · [`v1.3.0`](RELEASE_v1.3.0.md) · [`v1.2.0`](RELEASE_v1.2.0.md)
+<!-- VERIFYHASH-LATEST-RELEASES:END -->
+
+## 128-Bit AES-GCM GHASH & Binary Polynomial Multipliers *(v1.2.0–v1.4.0)*
+
+### GF(2¹²⁸) AES-GCM GHASH (`x¹²⁸ + x⁷ + x² + x + 1`, `0x100000000000000000000000000000087`)
+
+Plain polynomial basis (`x0` = constant term `1`, `x127` = `x¹²⁷`), matching `ghash_base.slp` in [Swapnil-jain/gf2m-circuits](https://github.com/Swapnil-jain/gf2m-circuits) (`11,972 = 3,888A + 8,084X @ d20`, contributed by `ahrazzle`). *(NIST SP 800-38D GCM reflected bit-ordering is a wire permutation of identical gate count and depth. In a different non-GHASH FFT-friendly basis, Bernstein & Chou ePrint 2014/729 achieve 9,062 bit operations; all circuits below are strictly in the standard GHASH polynomial basis.)*
+
+| Release | Circuit | Gates | AND | XOR | Depth | Trade-off vs. External (`11,972 @ d20`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| `v1.4.0` | [`gf2_128_ghash_11755_d19`](circuits/gf2_128_ghash_11755_d19.slp) | **11,755** | 3,888 | 7,867 | **19** | **−217 gates & −1 depth** (strictly dominates) |
+| `v1.3.0` | [`gf2_128_ghash_11719_d20`](circuits/gf2_128_ghash_11719_d20.slp) | **11,719** | 3,888 | 7,831 | **20** | **−253 gates at identical depth 20** |
+| `v1.3.0` | [`gf2_128_ghash_11718_d21`](circuits/gf2_128_ghash_11718_d21.slp) | **11,718** | 3,888 | 7,830 | **21** | **−254 gates** (`+1` depth) |
+| `v1.3.0` | [`gf2_128_ghash_11716_d22`](circuits/gf2_128_ghash_11716_d22.slp) | **11,716** | 3,888 | 7,828 | **22** | **−256 gates** (`+2` depth) |
+| `v1.4.0` | [`gf2_128_ghash_11666_d28`](circuits/gf2_128_ghash_11666_d28.slp) | **11,666** | **3,744** | 7,922 | **28** | **−306 gates & −144 AND** (`+8` depth) |
+
+*(Earlier `v1.2.0` GHASH circuits `11,881 @ d20`, `11,874 @ d21`, and `11,869 @ d23` remain in `circuits/` for reproducibility and are superseded by `v1.3.0`–`v1.4.0`.)*
+
+### `Bin-poly-mult-128` (128×128 → 255-bit unreduced product over `GF(2)[x]`)
+
+| Release | Circuit | Gates | AND | XOR | Depth | Prior Published Baselines | Trade-off |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| `v1.4.0` | [`bin_poly_mult_128_11430_d17`](circuits/bin_poly_mult_128_11430_d17.slp) | **11,430** | 3,888 | 7,542 | **17** | `11,464` (`3,888A+7,576X`) @ `d16` [J]; `11,486` [B09] | **−34 gates** vs. `11,464 @ d16` (`+1` depth); `−11` depth vs. `11,271 @ d28` |
+| `v1.3.0` | [`bin_poly_mult_128_11271_d28`](circuits/bin_poly_mult_128_11271_d28.slp) | **11,271** | **2,808** | 8,463 | **28** | `11,464` @ `d16` [J]; `11,486` [B09] | **−193 gates & −1,080 AND** vs. `11,464` (`+12` depth); `−215` vs. `11,486` |
+
+## Binary Extension Fields GF(2^m) (m = 8..12)
 
 | Field | Polynomial | Circuit | Gates | AND | XOR | Depth | Best previously published circuit we found | Gain |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -36,7 +69,7 @@ Previous circuits that remain best where ours are not: GF(2⁸), 107 gates is al
 earlier size (at depth 13 [J]); GF(2⁹), 136 gates at depth 7 [A] is smaller than our
 depth-6 circuit. None of the circuits is proved optimal.
 
-## Unreduced Binary Polynomial Multipliers GF(2)[x] *(v1.1.0)*
+## Unreduced Binary Polynomial Multipliers GF(2)[x] (n = 16, 18) *(v1.1.0)*
 
 | NIST Benchmark | Size | Circuit | Gates | AND | XOR | Depth | Official NIST Circuit Complexity [NIST-TC18] | Improvement |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -46,6 +79,7 @@ depth-6 circuit. None of the circuits is proved optimal.
 
 ## Prior work
 
+- **[B09]** D. J. Bernstein, *Fast multiplication and its applications*, 2009 (`11,486` gates for `n = 128`).
 - **[CMT]** NIST Circuit Minimization Team (Boyar, Peralta et al.), 2010:
   `gf256-84310-mult.slp`, 117 gates at depth 6, in
   [usnistgov/Circuits](https://github.com/usnistgov/Circuits).
@@ -56,14 +90,9 @@ depth-6 circuit. None of the circuits is proved optimal.
 - **[J]** S. Jain, *Smaller Gate Counts for Polynomial-Basis Binary-Field Multipliers*,
   preprint, October 2026 ([paper](https://www.researchgate.net/publication/415561348),
   circuits in [Swapnil-jain/gf2m-circuits](https://github.com/Swapnil-jain/gf2m-circuits),
-  compared at commit `9daf883`).
-- **[A]** GF(2⁹), GF(2¹⁰) and GF(2¹¹) circuits contributed by
-  [ahrazzle](https://github.com/ahrazzle) to the same repository (`multipliers/contrib/`).
-
-The AES circuits use the standard 36-product 4+4 Karatsuba multiplicative layer (the same
-36-AND product set used in Jain's 36-AND AES circuits) paired with a smaller/shallower
-post-AND XOR network. For GF(2¹⁰), GF(2¹¹), GF(2¹²), and `Bin-poly-mult-18`, our circuits
-use fewer products and fewer total gates than the earlier baselines.
+  including `multipliers/circuits/M128.slp` at `11,464 @ d16`).
+- **[A]** GF(2⁹), GF(2¹⁰), GF(2¹¹), and `ghash_base.slp` (`11,972 @ d20`) circuits contributed by
+  [ahrazzle](https://github.com/ahrazzle) to `Swapnil-jain/gf2m-circuits` (`multipliers/contrib/`).
 
 ## Verify
 
@@ -71,34 +100,22 @@ Zero dependencies (Python 3 standard library):
 
 ```bash
 python3 verify_gf256_circuits.py    # AES field: all 65,536 input pairs, plus must-fail controls
-python3 verify_gf2m_circuits.py     # GF(2^9)..GF(2^12): exact symbolic (ANF) equivalence,
-                                    # 20,000 random concrete checks each, plus must-fail controls
-python3 verify_polymult_circuits.py # Bin-poly-mult-{16,18}: exact ANF (all 2^32 / 2^36 inputs),
-                                    # 20,005 concrete checks each, plus must-fail controls
+python3 verify_gf2m_circuits.py     # GF(2^9)..GF(2^12): exact symbolic (ANF) equivalence
+python3 verify_polymult_circuits.py # Bin-poly-mult-{16,18}: exact ANF (all 2^32 / 2^36 inputs)
+python3 verify_ghash128_circuits.py # v1.2.0 GHASH-128: exact GF(2)-bilinear proof (all 2^256 inputs)
+python3 verify_128bit_v130.py       # v1.3.0 BPM-128 & GHASH-128: exact GF(2)-bilinear proof (all 2^256 inputs)
+python3 verify_128bit_v140.py       # v1.4.0 GHASH-128 & BPM-128: exact GF(2)-bilinear proof (all 2^256 inputs)
 sha256sum -c SHA256SUMS
 ```
 
-All three verifiers check that each file is a valid straight-line program (every gate refers
-only to inputs and earlier gates), check zero unused gates / exact gate, AND, XOR, and depth
-counts, and verify must-fail mutation controls.
+## Release Lineage & Cite
 
-Side-by-side comparison with the earlier `GF(2^m)` circuits under the same parser and depth rule:
-
-```bash
-git clone https://github.com/Swapnil-jain/gf2m-circuits
-python3 compare.py gf2m-circuits
-```
-
-## File format
-
-One gate per line, `name = x ^ y` (XOR) or `name = x & y` (AND), in evaluation order;
-`C0 = name` … (or `z0 = name` … for unreduced polynomial multipliers) name the outputs;
-`#` starts a comment.
-
-## Cite
-
-VerifyHash, *Smaller and shallower GF(2^m) and GF(2)[x] binary polynomial multipliers*, 2026.
-https://github.com/verifyhash/gf2m-multipliers, doi:[10.5281/zenodo.25080639](https://doi.org/10.5281/zenodo.25080639) (concept DOI, always the latest version).
+All versions are permanently archived under Zenodo Concept DOI [10.5281/zenodo.25080639](https://doi.org/10.5281/zenodo.25080639):
+- `v1.0.0` — `10.5281/zenodo.25080640` (`GF(2⁸)`–`GF(2¹²)`)
+- `v1.1.0` — `10.5281/zenodo.25083639` (`GF(2⁸)` 108@d8, `GF(2¹⁰)` 165@d8, `Bin-poly-mult-{16,18}`)
+- `v1.2.0` — `10.5281/zenodo.25084652` (initial `GF(2¹²⁸)` GHASH)
+- `v1.3.0` — `10.5281/zenodo.25091362` (`Bin-poly-mult-128` 11,271@d28, `GF(2¹²⁸)` GHASH 11,719@d20..11,716@d22)
+- `v1.4.0` — `10.5281/zenodo.25095075` (`GF(2¹²⁸)` GHASH 11,666/3,744A@d28 & 11,755@d19, `Bin-poly-mult-128` 11,430@d17)
 
 ## License
 
