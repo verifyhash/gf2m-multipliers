@@ -1,5 +1,7 @@
 # Smaller and shallower GF(2^m) multipliers for m = 8 (AES), 9, 10, 11 and 12
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25080639.svg)](https://doi.org/10.5281/zenodo.25080639)
+
 Explicit, exhaustively verified Boolean circuits for polynomial-basis multiplication in
 five binary fields, including the AES field GF(2⁸) and the Classic McEliece field GF(2¹²).
 Published by **VerifyHash** ([verifyhash.com](https://verifyhash.com)).
@@ -79,6 +81,11 @@ and prints the counts and the fewest gates per depth bound for each field.
 
 One gate per line, `name = x ^ y` (XOR) or `name = x & y` (AND), in evaluation order;
 `C0 = name` … name the outputs; `#` starts a comment.
+
+## Cite
+
+VerifyHash, *Smaller and shallower GF(2^m) multipliers for m = 8 (AES), 9, 10, 11 and 12*, 2026.
+https://github.com/verifyhash/gf2m-multipliers, doi:[10.5281/zenodo.25080639](https://doi.org/10.5281/zenodo.25080639) (concept DOI, always the latest version).
 
 ## License
 
