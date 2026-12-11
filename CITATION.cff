@@ -1,36 +1,19 @@
 cff-version: 1.2.0
 message: "If you use these circuits, please cite them as below."
-title: "Smaller and shallower GF(2^m) and GF(2)[x] binary polynomial multipliers"
+title: "Smaller GF(2^128) AES-GCM GHASH Boolean Multiplier Circuits"
 type: software
 authors:
   - name: "VerifyHash"
     website: "https://verifyhash.com"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/verifyhash/gf2m-multipliers"
-doi: "10.5281/zenodo.25080639"
-abstract: "Exact-ANF verified AND/XOR Boolean circuits (AND depth 1) for polynomial-basis multiplication in GF(2^8) (AES), GF(2^9), GF(2^10), GF(2^11), GF(2^12) (Classic McEliece), and unreduced GF(2)[x] binary polynomial multiplication (NIST Bin-poly-mult-16 and Bin-poly-mult-18). Version 1.1.0 adds five circuits: GF(2^8) AES 108 @ depth 8, GF(2^10) 165 @ depth 8, NIST Bin-poly-mult-16 349 @ depth 7, and NIST Bin-poly-mult-18 441 @ depth 8 and 454 @ depth 7."
+abstract: "Three exact-verified AND-depth-1 Boolean multiplier circuits for polynomial-basis GF(2^128) AES-GCM GHASH (x^128 + x^7 + x^2 + x + 1): 11,881 gates at depth 20 (-91 gates at identical depth vs 11,972 @ d20), 11,874 gates at depth 21 (-98 gates), and 11,869 gates at depth 23 (-103 gates). Proven exact over all 2^256 input pairs via GF(2)-bilinearity across all 16,384 basis pairs."
 keywords:
-  - AES
-  - GF(2^8)
-  - GF(2^m)
-  - Classic McEliece
-  - binary polynomial multiplication
-  - NIST Circuit Complexity
+  - GHASH
+  - AES-GCM
+  - GF(2^128)
   - Boolean circuit
-  - circuit complexity
   - gate count
   - circuit depth
-references:
-  - type: article
-    title: "Smaller Gate Counts for Polynomial-Basis Binary-Field Multipliers"
-    authors:
-      - name: "Swapnil Jain"
-    year: 2026
-    url: "https://www.researchgate.net/publication/415561348"
-  - type: software
-    title: "NIST Circuit Complexity Repository"
-    authors:
-      - name: "NIST"
-    url: "https://github.com/usnistgov/Circuits"

@@ -1,7 +1,7 @@
 {
-  "title": "Smaller and shallower GF(2^m) and GF(2)[x] binary polynomial multipliers",
+  "title": "Smaller GF(2^128) AES-GCM GHASH Boolean Multiplier Circuits (v1.2.0)",
   "upload_type": "software",
-  "description": "<p>Explicit Boolean circuits (two-input AND and XOR gates, AND depth 1) for polynomial-basis multiplication in GF(2^8) (AES, 0x11B), GF(2^9) (0x211), GF(2^10) (0x409), GF(2^11) (0x805), GF(2^12) (Classic McEliece, 0x1009), and unreduced binary polynomial multiplication over GF(2)[x] (NIST Bin-poly-mult-16 and Bin-poly-mult-18).</p><p>Version 1.1.0 extends v1.0.0 with five smaller or shallower circuits:</p><ul><li>GF(2^8) AES (0x11B): 108 gates (36 AND + 72 XOR) at depth 8 (-1 gate at depth &lt;= 8 vs v1.0.0 109 @ d7; -2 gates vs 110 @ d8 and 4 levels shallower than 108 @ d12).</li><li>GF(2^10) (0x409): 165 gates (63 AND + 102 XOR) at depth 8 (-2 gates vs v1.0.0 167 @ d8, 1 level shallower than v1.0.0 165 @ d9, -7 gates vs prior 172 @ d8).</li><li>NIST Bin-poly-mult-16 (16x16 -&gt; 31 bits over GF(2)[x]): 349 gates (144 AND + 205 XOR) at depth 7 (1 level shallower than the NIST Circuit Complexity benchmark 349 @ d8).</li><li>NIST Bin-poly-mult-18 (18x18 -&gt; 35 bits over GF(2)[x]): 441 gates (162 AND + 279 XOR) at depth 8 (-13 total gates and -33 AND gates vs NIST 454 @ d8) and 454 gates (162 AND + 292 XOR) at depth 7 (-1 depth level and -33 AND gates vs NIST 454 @ d8).</li></ul><p>All circuits are verified by zero-dependency Python verifiers using exhaustive checks (GF(2^8)) and exact symbolic algebraic normal form (ANF) equivalence over GF(2) (proving all 2^(2n) input pairs), concrete checks, and must-fail mutation controls.</p>",
+  "description": "<p>Version 1.2.0 extends VerifyHash's verified AND-depth-1 Boolean multiplier collection with three strictly smaller circuits for polynomial-basis multiplication in the AES-GCM GHASH field GF(2^128) = GF(2)[x]/(x^128 + x^7 + x^2 + x + 1):</p><ul><li>11,881 gates (3,888 AND + 7,993 XOR) at depth 20 (-91 gates at identical depth vs the 11,972 = 3,888 AND + 8,084 XOR @ depth 20 baseline in Swapnil-jain/gf2m-circuits).</li><li>11,874 gates (3,888 AND + 7,986 XOR) at depth 21 (-98 gates).</li><li>11,869 gates (3,888 AND + 7,981 XOR) at depth 23 (-103 gates).</li></ul><p>All three circuits are proven exact over all 2^256 input pairs by checking strict AND-depth-1 GF(2)-bilinearity and all 128 x 128 = 16,384 bilinear basis pairs, plus 1,000 concrete random/corner tests and must-fail mutation controls.</p>",
   "creators": [
     {
       "name": "VerifyHash"
@@ -9,12 +9,10 @@
   ],
   "license": "MIT",
   "keywords": [
-    "AES",
-    "Classic McEliece",
-    "GF(2^m)",
+    "GHASH",
+    "AES-GCM",
+    "GF(2^128)",
     "binary field multiplication",
-    "binary polynomial multiplication",
-    "NIST Circuit Complexity",
     "Boolean circuit",
     "circuit complexity",
     "gate count",
@@ -26,12 +24,7 @@
       "identifier": "https://github.com/Swapnil-jain/gf2m-circuits",
       "relation": "references",
       "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/usnistgov/Circuits",
-      "relation": "references",
-      "scheme": "url"
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
